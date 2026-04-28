@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edurhythm Student Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="logo">Edurhythm</h1>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="progress-text">Step <span id="current-step">1</span> of <span id="total-steps">9</span></p>
+        </header>
+
+        <div class="quiz-container" id="quiz-container">
+            
+            <!-- Welcome Screen -->
+            <section class="quiz-section active" id="section-welcome">
+                <div class="card welcome-card">
+                    <h2>Student Assessment Profile</h2>
+                    <p>Welcome! This assessment is designed to help us understand your unique learning style, strengths, and areas where we can support you. Please read each question carefully and answer to the best of your ability.</p>
+                    <p>The assessment is broken down into 8 sections:</p>
+                    <ul class="feature-list">
+                        <li>Intelligence & Problem Solving</li>
+                        <li>Memory Recall</li>
+                        <li>Attention & Focus</li>
+                        <li>Planning & Executive Function</li>
+                        <li>Language Skills</li>
+                        <li>Visual & Spatial Understanding</li>
+                        <li>Academic Knowledge</li>
+                        <li>Personality & Well-being</li>
+                    </ul>
+                    <button class="btn btn-primary start-btn" onclick="nextSection()">Begin Assessment</button>
+                </div>
+            </section>
+
+            <!-- 1. Intelligence Tests -->
+            <section class="quiz-section" id="section-1">
+                <div class="card">
+                    <h2 class="category-title">1. Intelligence & Problem Solving</h2>
+                    <p class="instruction">These questions are designed to test your reasoning, logic, and problem-solving skills.</p>
+
+                    <div class="sub-category">
+                        <h3>Vocabulary & Reasoning (WISC-V)</h3>
+                        <div class="question-item"><label>1. Think about the word "Happy". What word means the exact opposite of it?</label><input type="text" class="input-text" placeholder="Type the opposite word here..."></div>
+                        <div class="question-item"><label>2. Think about a pen and a pencil. In what specific ways are these two objects similar to each other?</label><input type="text" class="input-text" placeholder="Explain how they are similar..."></div>
+                        <div class="question-item"><label>3. Look at the following sequence of numbers: 2, 4, 6. What number logically comes next in the pattern?</label><input type="text" class="input-text" placeholder="Type the next number..."></div>
+                        <div class="question-item"><label>4. Read these three words: Dog, Cat, Mango. Which one of these items does not belong in the group, and why?</label><input type="text" class="input-text" placeholder="Type your answer..."></div>
+                        <div class="question-item"><label>5. Complete this analogy: If a Bird is to Flying, then a Fish is to...?</label><input type="text" class="input-text" placeholder="Complete the sentence..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Math & Logic (Stanford-Binet)</h3>
+                        <div class="question-item"><label>6. Please calculate the sum: What is 25 + 35?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>7. Please calculate the difference: What is 50 minus 18?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>8. Compare these two numbers: 45 and 54. Which number is larger?</label><input type="text" class="input-text" placeholder="Type the larger number..."></div>
+                        <div class="question-item"><label>9. Look at this sequence: 5, 10, 15. What number comes next?</label><input type="text" class="input-text" placeholder="Type the next number..."></div>
+                        <div class="question-item"><label>10. Complete this analogy: A Cow provides Milk, just like a Hen provides...?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Pattern Recognition (Raven’s Progressive Matrices)</h3>
+                        <p class="instruction">Note: Imagine a series of shapes with one piece missing.</p>
+                        <div class="question-item"><label>11. If you are shown a grid of shapes with one empty slot, what strategy would you use to find the missing shape?</label><input type="text" class="input-text" placeholder="Describe your strategy..."></div>
+                        <div class="question-item"><label>12. Out of a group of 5 similar geometric figures, how would you identify the one figure that is uniquely different from the rest?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>13. If a shape is rotating clockwise in a sequence, how would you predict what the next shape looks like?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>14. What happens to an asymmetrical shape (like the letter 'L') when you flip it to create a mirror image?</label><input type="text" class="input-text" placeholder="Describe the mirror image..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>General IQ & Logic</h3>
+                        <div class="question-item"><label>15. Multiply these numbers: What is 8 × 7?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>16. Look at this letter sequence: A, C, E. What letter comes next?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>17. Look at these three numbers: 12, 21, and 18. Which number is the largest?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>18. Calculate percentage: What is 10% of 50?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>19. Logic puzzle: If it is a true statement that "All apples are fruits", does that mean that "All fruits are apples"?</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="iq_logic"> Yes, all fruits are apples</label>
+                                <label class="radio-label"><input type="radio" name="iq_logic"> No, not all fruits are apples</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Memory Tests -->
+            <section class="quiz-section" id="section-2">
+                <div class="card">
+                    <h2 class="category-title">2. Memory Recall Tests</h2>
+                    <p class="instruction">Please read the following list of words carefully and try to remember them: <br><strong>Apple, River, Penny, Table, Elephant</strong></p>
+
+                    <div class="sub-category">
+                        <h3>Word Recall (RAVLT)</h3>
+                        <div class="question-item"><label>1. Without looking back at the list above, type all the words you can remember from the list.</label><textarea class="input-textarea" placeholder="Type the words here..."></textarea></div>
+                        <div class="question-item"><label>2. Which of the following words was NOT in the list? Apple, Chair, Elephant.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="mem_not"> Apple</label>
+                                <label class="radio-label"><input type="radio" name="mem_not"> Chair</label>
+                                <label class="radio-label"><input type="radio" name="mem_not"> Elephant</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>3. Try to remember the exact order. What was the very first word in the list?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>4. What was the very last word in the list?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Number Span (Digit Span)</h3>
+                        <div class="question-item"><label>5. Read these numbers: 3, 7, 2. Please type them out in the exact same order.</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>6. Read these numbers: 6, 2, 8. Now, type them backwards (in reverse order).</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>7. Read this longer sequence: 4, 8, 6, 2, 5. Please type them out in the exact same order.</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>8. If the sequence is 3, 5, 7, what is the correct reverse order of that sequence?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Story Memory (WMS-IV)</h3>
+                        <p class="instruction">Read this short story: "A boy named Rohan went to the grocery store. He bought a carton of milk and some bread. After coming home, he poured a glass of milk and sat down to read a book."</p>
+                        <div class="question-item"><label>9. What was the boy's name in the story?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>10. Where did the boy go?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>11. What items did he buy at the store?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>12. What did he do immediately after coming home?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>13. What was the final action he took in the story?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Attention Tests -->
+            <section class="quiz-section" id="section-3">
+                <div class="card">
+                    <h2 class="category-title">3. Attention & Focus Tests</h2>
+                    <p class="instruction">These exercises evaluate how well you can concentrate on specific tasks and ignore distractions.</p>
+
+                    <div class="sub-category">
+                        <h3>Continuous Performance (CPT-3 & TOVA)</h3>
+                        <p class="instruction">Imagine a sequence of letters flashing on the screen rapidly: X, Y, A, B, A, Z, A.</p>
+                        <div class="question-item"><label>1. If the rule is to click a button ONLY when the letter 'A' appears, how many times would you have clicked in the sequence above?</label><input type="text" class="input-text" placeholder="Enter a number..."></div>
+                        <div class="question-item"><label>2. If you accidentally clicked when the letter 'Z' appeared, what kind of error is that considered in attention tests?</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="att_error"> Missed Target</label>
+                                <label class="radio-label"><input type="radio" name="att_error"> False Positive (Impulsive click)</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>3. Now imagine a circle (●) and a triangle (▲). The rule is to click for the circle but DO NOT click for the triangle. Why is it sometimes difficult to stop yourself from clicking the triangle?</label><textarea class="input-textarea" placeholder="Explain your thoughts..."></textarea></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Color-Word Interference (Stroop Test)</h3>
+                        <p class="instruction">For the next three questions, state the COLOR of the text you see, ignoring the word itself.</p>
+                        <div class="question-item"><label>4. What color is this word written in? <span style="color: blue; font-weight: bold; background: rgba(255,255,255,0.8); padding: 2px 5px; border-radius: 4px;">RED</span></label><input type="text" class="input-text" placeholder="Type the color of the ink..."></div>
+                        <div class="question-item"><label>5. What color is this word written in? <span style="color: red; font-weight: bold; background: rgba(255,255,255,0.8); padding: 2px 5px; border-radius: 4px;">GREEN</span></label><input type="text" class="input-text" placeholder="Type the color of the ink..."></div>
+                        <div class="question-item"><label>6. What color is this word written in? <span style="color: green; font-weight: bold; background: rgba(255,255,255,0.8); padding: 2px 5px; border-radius: 4px;">BLUE</span></label><input type="text" class="input-text" placeholder="Type the color of the ink..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Sequence Tracking (Trail Making)</h3>
+                        <div class="question-item"><label>7. Please arrange the following numbers in correct ascending order: 4, 1, 5, 2, 3.</label><input type="text" class="input-text" placeholder="E.g., 1, 2, 3..."></div>
+                        <div class="question-item"><label>8. We want to alternate between numbers and letters (1, then A, then 2, then B). Continue the sequence: 1, A, 2, B, 3, __, __, __.</label><input type="text" class="input-text" placeholder="Type the next three items..."></div>
+                        <div class="question-item"><label>9. Fill in the missing number to complete this simple counting sequence: 1, 2, __, 4.</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Executive Function Tests -->
+            <section class="quiz-section" id="section-4">
+                <div class="card">
+                    <h2 class="category-title">4. Planning & Executive Function</h2>
+                    <p class="instruction">These questions explore how you organize tasks, adapt to changing rules, and plan ahead.</p>
+
+                    <div class="sub-category">
+                        <h3>Rule Adaptation (WCST)</h3>
+                        <div class="question-item"><label>1. Imagine you have a deck of cards with different colored shapes. If you are told to sort them by color, where would you place a Blue Triangle?</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="exec_wcst1"> With the blue cards</label>
+                                <label class="radio-label"><input type="radio" name="exec_wcst1"> With the triangle cards</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>2. Suddenly, without warning, the rule changes and you must now sort by shape instead. You place a Red Circle with the Red cards, and you are told "Incorrect." What should your next move be?</label><textarea class="input-textarea" placeholder="Explain what you would do next..."></textarea></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Planning Ahead (Tower of London & Hanoi)</h3>
+                        <div class="question-item"><label>3. Imagine you have three rings (small, medium, large) stacked on a peg. You need to move them to another peg, but you can only move one ring at a time, and a larger ring can never be placed on top of a smaller ring. What is the very first move you must make?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>4. When faced with a complex puzzle that requires multiple steps, do you usually try to map out the entire sequence in your head before moving, or do you start moving pieces immediately to see what happens?</label><textarea class="input-textarea" placeholder="Describe your strategy..."></textarea></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Self-Regulation (BRIEF)</h3>
+                        <p class="instruction">Please read each statement and select how well it describes you.</p>
+                        <div class="question-item"><label>5. Before starting a large project or homework assignment, I make a plan or write down the steps I need to take.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="brief1"> Often</label>
+                                <label class="radio-label"><input type="radio" name="brief1"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="brief1"> Rarely</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>6. I am able to complete my tasks and assignments on time without needing constant reminders.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="brief2"> Often</label>
+                                <label class="radio-label"><input type="radio" name="brief2"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="brief2"> Rarely</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>7. If the rules of a game or a classroom assignment suddenly change, I get easily frustrated or confused.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="brief3"> Often</label>
+                                <label class="radio-label"><input type="radio" name="brief3"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="brief3"> Rarely</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>8. I manage my time effectively throughout the day.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="brief4"> Often</label>
+                                <label class="radio-label"><input type="radio" name="brief4"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="brief4"> Rarely</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>9. I think about the consequences before I act or speak.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="brief5"> Often</label>
+                                <label class="radio-label"><input type="radio" name="brief5"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="brief5"> Rarely</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Language Tests -->
+            <section class="quiz-section" id="section-5">
+                <div class="card">
+                    <h2 class="category-title">5. Language & Grammar Skills</h2>
+                    
+                    <div class="sub-category">
+                        <h3>Object Identification (Boston Naming)</h3>
+                        <p class="instruction">If you were shown pictures of the following items, what word would you use to name them?</p>
+                        <div class="question-item"><label>1. A red fruit that is round, has a stem, and grows on trees.</label><input type="text" class="input-text" placeholder="Name the object..."></div>
+                        <div class="question-item"><label>2. A furry animal often kept as a pet that barks.</label><input type="text" class="input-text" placeholder="Name the animal..."></div>
+                        <div class="question-item"><label>3. A piece of furniture designed for one person to sit on, with a back and four legs.</label><input type="text" class="input-text" placeholder="Name the object..."></div>
+                        <div class="question-item"><label>4. A yellow fruit with a thick skin that monkeys are known to eat.</label><input type="text" class="input-text" placeholder="Name the fruit..."></div>
+                        <div class="question-item"><label>5. A machine with four wheels and an engine used for transporting people on roads.</label><input type="text" class="input-text" placeholder="Name the vehicle..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>Grammar & Syntax (CELF-5 & TOWL-4)</h3>
+                        <div class="question-item"><label>6. Fill in the blank with the correct word: "She ___ going to school right now."</label><input type="text" class="input-text" placeholder="Fill in the blank..."></div>
+                        <div class="question-item"><label>7. What is the opposite of the word "Big"?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>8. In the sentence "The fast dog chased the ball," which word is a noun?</label><input type="text" class="input-text" placeholder="Identify the noun..."></div>
+                        <div class="question-item"><label>9. Arrange these words to form a grammatically correct question: "is / she / reading"</label><input type="text" class="input-text" placeholder="Type the sentence..."></div>
+                        <div class="question-item"><label>10. What is the correct spelling for the word "aple"?</label><input type="text" class="input-text" placeholder="Type the correct spelling..."></div>
+                        <div class="question-item"><label>11. Write a complete, grammatically correct sentence using the word "happy".</label><textarea class="input-textarea" placeholder="Write your sentence here..."></textarea></div>
+                        <div class="question-item"><label>12. What is the plural form of the word "book"?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>13. What is a synonym (a word that means the same thing) for the word "Quick"?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>14. Write a short paragraph (2-3 sentences) describing what you enjoy most about school.</label><textarea class="input-textarea" placeholder="Write your paragraph here..."></textarea></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Visuospatial Tests -->
+            <section class="quiz-section" id="section-6">
+                <div class="card">
+                    <h2 class="category-title">6. Visual & Spatial Understanding</h2>
+                    <p class="instruction">These questions require you to imagine shapes, spatial arrangements, and patterns in your mind.</p>
+
+                    <div class="sub-category">
+                        <h3>Shape Memory & Blocks (Benton VRT & Block Design)</h3>
+                        <div class="question-item"><label>1. If you are shown a complex geometric shape for 10 seconds and then it is hidden, what details do you focus on to help you redraw it from memory?</label><textarea class="input-textarea" placeholder="Explain your method..."></textarea></div>
+                        <div class="question-item"><label>2. Imagine a solid 3x3x3 cube made up of 27 smaller blocks. If you paint the entire outside of the large cube red, how many of the smaller blocks will have paint on exactly three of their sides?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>3. Imagine the lowercase letter "b". If you rotate it 180 degrees clockwise, what letter does it look like now?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>4. When putting together a jigsaw puzzle, do you usually prefer to find the edge pieces first or focus on matching specific colors/patterns in the middle?</label><input type="text" class="input-text" placeholder="Describe your strategy..."></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Academic Achievement Tests -->
+            <section class="quiz-section" id="section-7">
+                <div class="card">
+                    <h2 class="category-title">7. Academic Achievement Tests</h2>
+                    <p class="instruction">This section tests basic scholastic knowledge in Math, Science, and Geography.</p>
+
+                    <div class="sub-category">
+                        <h3>Math (WIAT-4 & WJ-IV)</h3>
+                        <div class="question-item"><label>1. Solve this addition problem: 45 + 28 = ?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>2. Solve this multiplication problem: 6 × 7 = ?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>3. Solve this larger addition problem: 120 + 85 = ?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>4. What is the value of 5 squared (5²)?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>5. Solve this basic math equation: 5 + 7 = ?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>6. Solve this basic math equation: 9 × 3 = ?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+
+                    <div class="sub-category">
+                        <h3>General Knowledge (Science & Geography)</h3>
+                        <div class="question-item"><label>7. What is the capital city of India?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>8. In science, what does the chemical formula H₂O stand for?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>9. Who is the current Prime Minister of India?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                        <div class="question-item"><label>10. At what temperature (in Celsius) does water freeze?</label><input type="text" class="input-text" placeholder="Your answer..."></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Personality & Behavior Tests -->
+            <section class="quiz-section" id="section-8">
+                <div class="card">
+                    <h2 class="category-title">8. Personality & Well-being</h2>
+                    <p class="instruction">There are no right or wrong answers here. Please select the option that best describes how you have been feeling recently.</p>
+                    
+                    <div class="sub-category">
+                        <h3>Emotions & Behavior (BYI, CBCL, Conners, PHQ-9, GAD-7)</h3>
+                        
+                        <div class="question-item"><label>1. I feel sad or down without any obvious reason.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers1"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers1"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers1"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>2. I feel confident about myself and my abilities.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers2"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers2"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers2"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>3. I get angry or irritated very quickly.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers3"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers3"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers3"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>4. I feel highly stressed or overwhelmed due to my studies.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers4"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers4"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers4"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>5. I have a hard time sitting still for long periods of time.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers5"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers5"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers5"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>6. I find myself daydreaming often when I should be paying attention.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers6"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers6"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers6"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>7. I tend to make careless mistakes in my schoolwork.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers7"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers7"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers7"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>8. I have trouble falling asleep or staying asleep at night.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers8"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers8"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers8"> Rarely / Never</label>
+                            </div>
+                        </div>
+                        <div class="question-item"><label>9. I feel nervous, anxious, or have a fear that something bad might happen.</label>
+                            <div class="radio-group">
+                                <label class="radio-label"><input type="radio" name="pers9"> Often</label>
+                                <label class="radio-label"><input type="radio" name="pers9"> Sometimes</label>
+                                <label class="radio-label"><input type="radio" name="pers9"> Rarely / Never</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation Controls -->
+            <div class="controls" id="controls" style="display: none;">
+                <button class="btn btn-secondary" id="prev-btn" onclick="prevSection()">Back</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextSection()">Next</button>
+                <button class="btn btn-primary" id="submit-btn" style="display: none;" onclick="submitQuiz()">Submit Assessment</button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
